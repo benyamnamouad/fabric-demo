@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.0.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.3.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "CY24SU10",
@@ -55,23 +55,12 @@
   ],
   "resourcePackages": [
     {
-      "name": "SharedResources",
-      "type": "SharedResources",
-      "items": [
-        {
-          "name": "CY24SU10",
-          "path": "BaseThemes/CY24SU10.json",
-          "type": "BaseTheme"
-        }
-      ]
-    },
-    {
       "name": "RegisteredResources",
       "type": "RegisteredResources",
       "items": [
         {
-          "name": "bar15361468738183637.png",
-          "path": "bar15361468738183637.png",
+          "name": "assests-bg3127136099600155.png",
+          "path": "assests-bg3127136099600155.png",
           "type": "Image"
         },
         {
@@ -80,33 +69,8 @@
           "type": "Image"
         },
         {
-          "name": "house-chimney029392328826978176.png",
-          "path": "house-chimney029392328826978176.png",
-          "type": "Image"
-        },
-        {
-          "name": "master-plan9548490117250912.png",
-          "path": "master-plan9548490117250912.png",
-          "type": "Image"
-        },
-        {
-          "name": "dashboard22428242131568477.png",
-          "path": "dashboard22428242131568477.png",
-          "type": "Image"
-        },
-        {
-          "name": "calendar-clock6028389608451336.png",
-          "path": "calendar-clock6028389608451336.png",
-          "type": "Image"
-        },
-        {
-          "name": "insight-alt5203629375050863.png",
-          "path": "insight-alt5203629375050863.png",
-          "type": "Image"
-        },
-        {
-          "name": "badge-check_(1)6271367307894136.png",
-          "path": "badge-check_(1)6271367307894136.png",
+          "name": "Asset_2@4x347650729835861.png",
+          "path": "Asset_2@4x347650729835861.png",
           "type": "Image"
         },
         {
@@ -115,63 +79,18 @@
           "type": "Image"
         },
         {
-          "name": "triangle-warning_(1)26060475938124295.png",
-          "path": "triangle-warning_(1)26060475938124295.png",
+          "name": "badge-check_(1)6271367307894136.png",
+          "path": "badge-check_(1)6271367307894136.png",
           "type": "Image"
         },
         {
-          "name": "time-check3817794312080173.png",
-          "path": "time-check3817794312080173.png",
+          "name": "bar15361468738183637.png",
+          "path": "bar15361468738183637.png",
           "type": "Image"
         },
         {
-          "name": "Asset_2@4x347650729835861.png",
-          "path": "Asset_2@4x347650729835861.png",
-          "type": "Image"
-        },
-        {
-          "name": "Purple_Blue_(from_logo)5376835538550703.json",
-          "path": "Purple_Blue_(from_logo)5376835538550703.json",
-          "type": "CustomTheme"
-        },
-        {
-          "name": "assests-bg3127136099600155.png",
-          "path": "assests-bg3127136099600155.png",
-          "type": "Image"
-        },
-        {
-          "name": "menu-bar5699398257241772.png",
-          "path": "menu-bar5699398257241772.png",
-          "type": "Image"
-        },
-        {
-          "name": "logo_white@4x8742187091096937.png",
-          "path": "logo_white@4x8742187091096937.png",
-          "type": "Image"
-        },
-        {
-          "name": "house-chimney_(1)7663755400667253.png",
-          "path": "house-chimney_(1)7663755400667253.png",
-          "type": "Image"
-        },
-        {
-          "name": "master-plan_(1)5507928309087061.png",
-          "path": "master-plan_(1)5507928309087061.png",
-          "type": "Image"
-        },
-        {
-          "name": "dashboard_(1)13546106497812505.png",
-          "path": "dashboard_(1)13546106497812505.png",
-          "type": "Image"
-        },
-        {
-          "name": "daily-calendar36259656417973984.png",
-          "path": "daily-calendar36259656417973984.png",
-          "type": "Image"
-        },
-        {
-          "name": "insight-alt_(1)7704279434609214.png",
-          "path": "insight-alt_(1)7704279434609214.png",
+          "name": "calendar-clock6028389608451336.png",
+          "path": "calendar-clock6028389608451336.png",
           "type": "Image"
         },
         {
@@ -180,18 +99,33 @@
           "type": "Image"
         },
         {
-          "name": "card3@4x045121777306206146.png",
-          "path": "card3@4x045121777306206146.png",
-          "type": "Image"
-        },
-        {
           "name": "card_2@4x8244666390294331.png",
           "path": "card_2@4x8244666390294331.png",
           "type": "Image"
         },
         {
-          "name": "triangle-warning_(2)5609132200852825.png",
-          "path": "triangle-warning_(2)5609132200852825.png",
+          "name": "card3@4x045121777306206146.png",
+          "path": "card3@4x045121777306206146.png",
+          "type": "Image"
+        },
+        {
+          "name": "daily-calendar36259656417973984.png",
+          "path": "daily-calendar36259656417973984.png",
+          "type": "Image"
+        },
+        {
+          "name": "dashboard_(1)13546106497812505.png",
+          "path": "dashboard_(1)13546106497812505.png",
+          "type": "Image"
+        },
+        {
+          "name": "dashboard22428242131568477.png",
+          "path": "dashboard22428242131568477.png",
+          "type": "Image"
+        },
+        {
+          "name": "deadline02335901734914525.png",
+          "path": "deadline02335901734914525.png",
           "type": "Image"
         },
         {
@@ -200,18 +134,58 @@
           "type": "Image"
         },
         {
-          "name": "orange@4x16533253501701495.png",
-          "path": "orange@4x16533253501701495.png",
-          "type": "Image"
-        },
-        {
-          "name": "purple@4x6890384011811269.png",
-          "path": "purple@4x6890384011811269.png",
-          "type": "Image"
-        },
-        {
           "name": "home_(1)8760116953714674.png",
           "path": "home_(1)8760116953714674.png",
+          "type": "Image"
+        },
+        {
+          "name": "house-chimney_(1)7663755400667253.png",
+          "path": "house-chimney_(1)7663755400667253.png",
+          "type": "Image"
+        },
+        {
+          "name": "house-chimney029392328826978176.png",
+          "path": "house-chimney029392328826978176.png",
+          "type": "Image"
+        },
+        {
+          "name": "idea253008521612727.png",
+          "path": "idea253008521612727.png",
+          "type": "Image"
+        },
+        {
+          "name": "insight-alt_(1)7704279434609214.png",
+          "path": "insight-alt_(1)7704279434609214.png",
+          "type": "Image"
+        },
+        {
+          "name": "insight-alt5203629375050863.png",
+          "path": "insight-alt5203629375050863.png",
+          "type": "Image"
+        },
+        {
+          "name": "logo_white@4x8742187091096937.png",
+          "path": "logo_white@4x8742187091096937.png",
+          "type": "Image"
+        },
+        {
+          "name": "master-plan_(1)5507928309087061.png",
+          "path": "master-plan_(1)5507928309087061.png",
+          "type": "Image"
+        },
+        {
+          "name": "master-plan9548490117250912.png",
+          "path": "master-plan9548490117250912.png",
+          "type": "Image"
+        },
+        {
+          "name": "menu-bar5699398257241772.png",
+          "path": "menu-bar5699398257241772.png",
+          "type": "Image"
+        },
+        {
+          "name": "orange@4x16533253501701495.png",
+          "path": "orange@4x16533253501701495.png",
           "type": "Image"
         },
         {
@@ -225,14 +199,40 @@
           "type": "Image"
         },
         {
-          "name": "deadline02335901734914525.png",
-          "path": "deadline02335901734914525.png",
+          "name": "Purple_Blue_(from_logo)5376835538550703.json",
+          "path": "Purple_Blue_(from_logo)5376835538550703.json",
           "type": "Image"
         },
         {
-          "name": "idea253008521612727.png",
-          "path": "idea253008521612727.png",
+          "name": "purple@4x6890384011811269.png",
+          "path": "purple@4x6890384011811269.png",
           "type": "Image"
+        },
+        {
+          "name": "time-check3817794312080173.png",
+          "path": "time-check3817794312080173.png",
+          "type": "Image"
+        },
+        {
+          "name": "triangle-warning_(1)26060475938124295.png",
+          "path": "triangle-warning_(1)26060475938124295.png",
+          "type": "Image"
+        },
+        {
+          "name": "triangle-warning_(2)5609132200852825.png",
+          "path": "triangle-warning_(2)5609132200852825.png",
+          "type": "Image"
+        }
+      ]
+    },
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY24SU10",
+          "path": "BaseThemes/CY24SU10.json",
+          "type": "BaseTheme"
         }
       ]
     }
