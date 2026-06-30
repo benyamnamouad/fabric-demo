@@ -1,0 +1,65 @@
+table Buckets
+	lineageTag: 0dba878d-0957-4413-a972-c2b9cc3d812b
+
+	measure 'Min Created Vs Completed Tasks' = MIN( [Tasks Created] , [Completed Tasks])
+		formatString: 0
+		lineageTag: 6b4b1b95-f198-4409-9503-5077c3437115
+
+	measure 'Min complted last month Vs Completed Tasks' = MIN( [Completed Tasks - Previous Month] , [Completed Tasks])
+		formatString: 0
+		lineageTag: 3005e8ee-a922-4ad7-853e-42b46b52c88e
+
+	measure 'User First Name' = ```
+			VAR FullUser = USERPRINCIPALNAME()
+			    VAR AfterSlash = 
+			        IF(
+			            ISERROR(FIND("\", FullUser)),
+			            FullUser,
+			            MID(FullUser, FIND("\", FullUser) + 1, LEN(FullUser))
+			        )
+			    VAR BeforeAt = 
+			        IF(
+			            ISERROR(FIND("@", AfterSlash)),
+			            AfterSlash,
+			            LEFT(AfterSlash, FIND("@", AfterSlash) - 1)
+			        )
+			    VAR DotPos = IFERROR(FIND(".", BeforeAt), 0)
+			    VAR RawName = 
+			        IF(DotPos > 0, LEFT(BeforeAt, DotPos - 1), BeforeAt)
+			    RETURN
+			        UPPER(LEFT(RawName, 1)) & LOWER(MID(RawName, 2, LEN(RawName) - 1))
+			```
+		lineageTag: 33214dd5-079e-47af-8ada-263cf5d4a711
+
+	column BucketID
+		dataType: string
+		lineageTag: 7e4eb46f-c597-4fe5-a423-654d8493e4a7
+		summarizeBy: none
+		sourceColumn: BucketID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BucketName
+		dataType: string
+		lineageTag: 680a1c74-ccb6-40c1-84b9-52479f22851e
+		summarizeBy: none
+		sourceColumn: BucketName
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Buckets = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("\\Mac\Home\Downloads\MicrosoftPlanner_ReportDataset.xlsx"), null, true),
+				    Buckets_Sheet = Source{[Item="Buckets",Kind="Sheet"]}[Data],
+				    #"Changed Type" = Table.TransformColumnTypes(Buckets_Sheet,{{"Column1", type text}, {"Column2", type text}}),
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Changed Type", [PromoteAllScalars=true]),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Promoted Headers",{{"BucketID", type text}, {"BucketName", type text}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

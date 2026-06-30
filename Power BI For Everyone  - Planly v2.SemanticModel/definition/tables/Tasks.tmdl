@@ -1,0 +1,484 @@
+table Tasks
+	lineageTag: 90cf1e3d-a07d-45ac-bc55-4335966ede12
+
+	measure 'Total Tasks' = ```
+			
+			    COUNTROWS ( 'Tasks' )
+			```
+		formatString: 0
+		lineageTag: f68f383e-75ab-4c07-9bd1-ed033a6469fb
+
+	measure 'Completed Tasks' = ```
+			
+			    CALCULATE (
+			        COUNTROWS ( 'Tasks' ),
+			        NOT ISBLANK ( 'Tasks'[CompletedDate] ) || 'Tasks'[Status] = "Completed"
+			    )
+			```
+		formatString: 0
+		lineageTag: a875b78b-f1b9-4b15-8199-79381b098e3a
+
+	measure 'In Progress Tasks' = ```
+			
+			    CALCULATE ( COUNTROWS ( 'Tasks' ), 'Tasks'[Status] = "In Progress" )
+			```
+		formatString: 0
+		lineageTag: 8e60860b-5976-49ec-93eb-a4a788b16199
+
+	measure 'Not Started Tasks' = ```
+			
+			    CALCULATE ( COUNTROWS ( 'Tasks' ), 'Tasks'[Status] = "Not Started" )
+			```
+		formatString: 0
+		lineageTag: 8ceb8d2e-7ebb-47bf-bd22-071b0e300cb1
+
+	measure 'Overdue Tasks' = ```
+			
+			    CALCULATE (
+			        COUNTROWS ( 'Tasks' ),
+			        ISBLANK ( 'Tasks'[CompletedDate] ),
+			        NOT ISBLANK ( 'Tasks'[DueDate] ),
+			        'Tasks'[DueDate] < TODAY ()
+			    )
+			```
+		formatString: 0
+		lineageTag: b5e69368-8d55-452a-93c5-baba52ceb8f5
+
+	measure 'Due Soon (Next 7 Days)' = ```
+			
+			    CALCULATE (
+			        COUNTROWS ( 'Tasks' ),
+			        ISBLANK ( 'Tasks'[CompletedDate] ),
+			        NOT ISBLANK ( 'Tasks'[DueDate] ),
+			        'Tasks'[DueDate] >= TODAY (),
+			        'Tasks'[DueDate] < TODAY () + 7
+			    )
+			```
+		formatString: 0
+		lineageTag: 39e4fe7c-2b6e-4a33-990d-4fe9d56ab8f4
+
+	measure '% Not Started' = DIVIDE ( [Not Started Tasks], [Total Tasks] )
+		lineageTag: f4198683-8ff9-4400-a6d1-8f946d3fb2b6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Completion Days' = ```
+			
+			    AVERAGEX (
+			        FILTER ( 'Tasks', NOT ISBLANK ( 'Tasks'[CompletedDate] ) && NOT ISBLANK ( 'Tasks'[StartDate] ) ),
+			        DATEDIFF ( 'Tasks'[StartDate], 'Tasks'[CompletedDate], DAY )
+			    )
+			```
+		lineageTag: d92401bb-0653-48af-8ad6-59d40375312a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On-Time Completions' = ```
+			
+			    CALCULATE (
+			        COUNTROWS ( 'Tasks' ),
+			        NOT ISBLANK ( 'Tasks'[CompletedDate] ),
+			        NOT ISBLANK ( 'Tasks'[DueDate] ),
+			        'Tasks'[CompletedDate] <= 'Tasks'[DueDate]
+			    )
+			```
+		formatString: 0
+		lineageTag: 14d175e6-6514-4e73-92d8-77ac3d026a02
+
+	measure 'On-Time Rate' = ```
+			
+			    DIVIDE ( [On-Time Completions], [Completed Tasks] )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f7806eb8-5ea5-4e1c-84f6-2178147d57e5
+
+	measure 'Avg Delay (Completed, Days)' = ```
+			
+			    AVERAGEX (
+			        FILTER ( 'Tasks', NOT ISBLANK ( 'Tasks'[CompletedDate] ) && NOT ISBLANK ( 'Tasks'[DueDate] ) ),
+			        VAR d = DATEDIFF ( 'Tasks'[DueDate], 'Tasks'[CompletedDate], DAY )
+			        RETURN IF ( d > 0, d, 0 )
+			    )
+			```
+		lineageTag: a974a467-40d0-4122-bc39-9982eb4ca4d5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Avg Overdue Age (Open, Days)' = ```
+			
+			    AVERAGEX (
+			        FILTER ( 'Tasks',
+			            ISBLANK ( 'Tasks'[CompletedDate] )
+			            && NOT ISBLANK ( 'Tasks'[DueDate] )
+			            && 'Tasks'[DueDate] < TODAY ()
+			        ),
+			        DATEDIFF ( 'Tasks'[DueDate], TODAY (), DAY )
+			    )
+			```
+		lineageTag: 6d70e217-531c-4d65-8e06-5fcb16bee41e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Overdue 0-3d' = ```
+			
+			    CALCULATE (
+			        COUNTROWS ( 'Tasks' ),
+			        ISBLANK ( 'Tasks'[CompletedDate] ),
+			        NOT ISBLANK ( 'Tasks'[DueDate] ),
+			        'Tasks'[DueDate] < TODAY (),
+			        DATEDIFF ( 'Tasks'[DueDate], TODAY (), DAY ) <= 3
+			    )
+			```
+		formatString: 0
+		lineageTag: 15271e18-882d-4381-aca3-472a3f606a23
+
+	measure 'Overdue 4-7d' = ```
+			
+			    CALCULATE (
+			        COUNTROWS ( 'Tasks' ),
+			        ISBLANK ( 'Tasks'[CompletedDate] ),
+			        NOT ISBLANK ( 'Tasks'[DueDate] ),
+			        'Tasks'[DueDate] < TODAY (),
+			        DATEDIFF ( 'Tasks'[DueDate], TODAY (), DAY ) >= 4,
+			        DATEDIFF ( 'Tasks'[DueDate], TODAY (), DAY ) <= 7
+			    )
+			```
+		formatString: 0
+		lineageTag: db569cb6-078f-4657-9b10-5af148d5f6c6
+
+	measure 'Overdue 8-14d' = ```
+			
+			    CALCULATE (
+			        COUNTROWS ( 'Tasks' ),
+			        ISBLANK ( 'Tasks'[CompletedDate] ),
+			        NOT ISBLANK ( 'Tasks'[DueDate] ),
+			        'Tasks'[DueDate] < TODAY (),
+			        DATEDIFF ( 'Tasks'[DueDate], TODAY (), DAY ) >= 8,
+			        DATEDIFF ( 'Tasks'[DueDate], TODAY (), DAY ) <= 14
+			    )
+			```
+		formatString: 0
+		lineageTag: c75e3b43-66fb-4a40-8991-7810fcc7e654
+
+	measure 'Overdue 15d+' = ```
+			
+			    CALCULATE (
+			        COUNTROWS ( 'Tasks' ),
+			        ISBLANK ( 'Tasks'[CompletedDate] ),
+			        NOT ISBLANK ( 'Tasks'[DueDate] ),
+			        'Tasks'[DueDate] < TODAY (),
+			        DATEDIFF ( 'Tasks'[DueDate], TODAY (), DAY ) >= 15
+			    )
+			```
+		formatString: 0
+		lineageTag: 1ce0e976-84ad-47fd-8e28-a1fa19f1e50e
+
+	measure 'Tasks Created' = ```
+			
+			    CALCULATE (
+			        COUNTROWS ( 'Tasks' ),
+			        USERELATIONSHIP ( 'Tasks'[StartDate], 'Dates'[Date] )
+			    )
+			```
+		formatString: 0
+		lineageTag: 44065ca8-6435-4c5b-a479-27a8f5bffb17
+
+	measure 'Tasks Completed (by Date)' = ```
+			
+			    CALCULATE (
+			        COUNTROWS ( 'Tasks' ),
+			        NOT ISBLANK ( 'Tasks'[CompletedDate] ),
+			        USERELATIONSHIP ( 'Tasks'[CompletedDate], 'Dates'[Date] )
+			    )
+			```
+		formatString: 0
+		lineageTag: 76f489d1-6ce4-4ead-ba29-1dce1de874ab
+
+	measure 'Cumulative Created' = ```
+			
+			    VAR MaxDate = MAX ( 'Dates'[Date] )
+			    RETURN
+			        CALCULATE ( [Tasks Created],
+			            FILTER ( ALLSELECTED ( 'Dates'[Date] ), 'Dates'[Date] <= MaxDate )
+			        )
+			```
+		formatString: 0
+		lineageTag: ff7cca57-97c6-42b6-ae0a-611c57aa1fd5
+
+	measure 'Cumulative Completed' = ```
+			
+			    VAR MaxDate = MAX ( 'Dates'[Date] )
+			    RETURN
+			        CALCULATE ( [Tasks Completed (by Date)],
+			            FILTER ( ALLSELECTED ( 'Dates'[Date] ), 'Dates'[Date] <= MaxDate )
+			        )
+			```
+		formatString: 0
+		lineageTag: 1c0a661f-0382-40b7-919b-e632af0ba5b6
+
+	measure '1 - ontime rate' = 1- [On-Time Rate]
+		lineageTag: 5479bd53-4bff-406c-8931-f37456ce18a5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Completed This Month' = ```
+			
+					CALCULATE([Completed Tasks], DATESMTD(Dates[Date]))
+			```
+		formatString: 0
+		lineageTag: 93b431c9-91f7-4d18-b540-e3f923421b2b
+
+	measure 'Completed Last Month' = ```
+			
+					CALCULATE(
+						[Completed Tasks],
+						DATEADD(DATESMTD(Dates[Date]), -1, MONTH)
+					)
+			```
+		formatString: 0
+		lineageTag: eb94b865-a00b-437f-8ff7-afd35b2b35f6
+
+	measure 'MoM Velocity %' = ```
+			
+					DIVIDE(
+						[Completed This Month] - [Completed Last Month],
+						[Completed Last Month]
+					)
+			```
+		lineageTag: a1a337f3-25f1-472a-8b14-b1215da636cb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Insights SVG' = ```
+			
+					// === Data prep ===
+					VAR CompletedThisMonth = [Completed This Month]
+					VAR Velocity = [MoM Velocity %]
+					VAR VelocityArrow = IF(Velocity >= 0, "▲", "▼")
+					VAR VelocityColor = IF(Velocity >= 0, "#10B981", "#EF4444")
+					VAR VelocityText = 
+						IF(Velocity >= 0,
+							FORMAT(ABS(Velocity), "0%") & " more",
+							FORMAT(ABS(Velocity), "0%") & " less"
+						)
+					VAR Critical15 = [Overdue 15d+]
+					VAR TotalOverdue = [Overdue Tasks]
+					VAR OnTime = FORMAT([On-Time Rate], "0%")
+					VAR AvgDays = FORMAT([Avg Completion Days], "0.0")
+					
+					// Top performer
+					VAR TopUser = 
+						VAR UserStats = 
+							ADDCOLUMNS(
+								VALUES(Users[DisplayName]),
+								"@Completed", [Completed Tasks]
+							)
+						VAR Top1 = TOPN(1, UserStats, [@Completed], DESC)
+						RETURN MAXX(Top1, Users[DisplayName])
+					
+					VAR TopUserCount = 
+						VAR UserStats = 
+							ADDCOLUMNS(
+								VALUES(Users[DisplayName]),
+								"@Completed", [Completed Tasks]
+							)
+						VAR Top1 = TOPN(1, UserStats, [@Completed], DESC)
+						RETURN MAXX(Top1, [@Completed])
+					
+					// Bottleneck plan
+					VAR BottleneckPlan = 
+						VAR PlanStats = 
+							ADDCOLUMNS(
+								VALUES(Plans[PlanName]),
+								"@Overdue", [Overdue Tasks]
+							)
+						VAR Top1 = TOPN(1, PlanStats, [@Overdue], DESC)
+						RETURN MAXX(Top1, Plans[PlanName])
+					
+					// Best weekday
+					VAR BestDay = 
+						VAR DayStats = 
+							ADDCOLUMNS(
+								VALUES(Dates[Weekday]),
+								"@Done", [Completed Tasks]
+							)
+						VAR TopDay = TOPN(1, DayStats, [@Done], DESC)
+						RETURN MAXX(TopDay, Dates[Weekday])
+					
+					VAR SVG = 
+						"data:image/svg+xml;utf8," &
+						"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 780 220' preserveAspectRatio='xMidYMid meet'>" &
+						
+						// Small AI badge top-left
+						"<g transform='translate(20, 22)'>" &
+						"<rect x='0' y='0' width='118' height='22' rx='11' fill='#F3E8FF'/>" &
+						"<circle cx='13' cy='11' r='4' fill='#9333EA'/>" &
+						"<text x='24' y='15' fill='#7C3AED' font-family='Segoe UI, system-ui, sans-serif' font-size='10' font-weight='600' letter-spacing='0.5'>Summary</text>" &
+						"<text x='90' y='15' fill='#9333EA' font-family='Segoe UI, system-ui, sans-serif' font-size='10'>✨</text>" &
+						"</g>" &
+						
+						// Line 1: Velocity
+						"<g transform='translate(20, 64)'>" &
+						"<text fill='#1F2937' font-family='Segoe UI, system-ui, sans-serif' font-size='13'>" &
+						"<tspan font-weight='600'>" & CompletedThisMonth & "</tspan>" &
+						"<tspan> tasks completed this month </tspan>" &
+						"<tspan font-weight='600' fill='" & VelocityColor & "'>" & VelocityArrow & " " & VelocityText & "</tspan>" &
+						"<tspan fill='#6B7280'> vs last month</tspan>" &
+						"</text>" &
+						"</g>" &
+						
+						// Line 2: Top performer
+						"<g transform='translate(20, 90)'>" &
+						"<circle cx='4' cy='-4' r='3' fill='#10B981'/>" &
+						"<text x='14' y='0' fill='#1F2937' font-family='Segoe UI, system-ui, sans-serif' font-size='13'>" &
+						"<tspan font-weight='600'>" & TopUser & "</tspan>" &
+						"<tspan> leads the team with </tspan>" &
+						"<tspan font-weight='600'>" & TopUserCount & "</tspan>" &
+						"<tspan> tasks completed</tspan>" &
+						"</text>" &
+						"</g>" &
+						
+						// Line 3: Risk
+						"<g transform='translate(20, 116)'>" &
+						"<circle cx='4' cy='-4' r='3' fill='#EF4444'/>" &
+						"<text x='14' y='0' fill='#1F2937' font-family='Segoe UI, system-ui, sans-serif' font-size='13'>" &
+						"<tspan font-weight='600' fill='#DC2626'>" & Critical15 & " critical tasks</tspan>" &
+						"<tspan> overdue 15+ days, mostly in </tspan>" &
+						"<tspan font-weight='600'>" & BottleneckPlan & "</tspan>" &
+						"</text>" &
+						"</g>" &
+						
+						// Line 4: Best day
+						"<g transform='translate(20, 142)'>" &
+						"<circle cx='4' cy='-4' r='3' fill='#9333EA'/>" &
+						"<text x='14' y='0' fill='#1F2937' font-family='Segoe UI, system-ui, sans-serif' font-size='13'>" &
+						"<tspan font-weight='600'>" & BestDay & "</tspan>" &
+						"<tspan> is your team's most productive day · </tspan>" &
+						"<tspan font-weight='600'>" & OnTime & "</tspan>" &
+						"<tspan> on-time rate overall</tspan>" &
+						"</text>" &
+						"</g>" &
+						
+						// Recommendation box at bottom
+						"<g transform='translate(20, 168)'>" &
+						"<rect x='0' y='0' width='740' height='36' rx='8' fill='#FAF5FF'/>" &
+						"<text x='14' y='22' fill='#7C3AED' font-family='Segoe UI, system-ui, sans-serif' font-size='12'>" &
+						"<tspan font-weight='600'>💡 Recommendation: </tspan>" &
+						"<tspan fill='#581C87'>Focus on resolving the </tspan>" &
+						"<tspan font-weight='600' fill='#581C87'>" & Critical15 & " critical tasks</tspan>" &
+						"<tspan fill='#581C87'> in " & BottleneckPlan & " to reduce overdue backlog.</tspan>" &
+						"</text>" &
+						"</g>" &
+						
+						"</svg>"
+					
+					RETURN SVG
+			```
+		lineageTag: 1988142b-88f7-427a-af0d-e16565e47c89
+		dataCategory: ImageUrl
+
+	column TaskID
+		dataType: string
+		lineageTag: 4b5c2b45-d74f-4d28-b1e2-44987f91537e
+		summarizeBy: none
+		sourceColumn: TaskID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanID
+		dataType: string
+		lineageTag: c1591524-039e-462a-abe7-98d0d587846e
+		summarizeBy: none
+		sourceColumn: PlanID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BucketID
+		dataType: string
+		lineageTag: 60d172cf-ff75-47c7-9e69-b2a8a7807797
+		summarizeBy: none
+		sourceColumn: BucketID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssignedTo
+		dataType: string
+		lineageTag: 9b180b77-eb1f-4bfe-a2be-8526f7edb6e8
+		summarizeBy: none
+		sourceColumn: AssignedTo
+
+		annotation SummarizationSetBy = Automatic
+
+	column Title
+		dataType: string
+		lineageTag: 278b6879-afae-48ae-879c-f620413088f4
+		summarizeBy: none
+		sourceColumn: Title
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: f1802fee-49bc-4c05-af00-873161931096
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Label
+		dataType: string
+		lineageTag: 36f212c3-042e-4af5-bd8c-5f576aa080c6
+		summarizeBy: none
+		sourceColumn: Label
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9235c7db-b9ef-45a1-af2b-1a24dbe58ec8
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column DueDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c73332d1-2a02-408b-af15-88a54c4565ea
+		summarizeBy: none
+		sourceColumn: DueDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CompletedDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8d4b6697-03ee-44ec-ba9d-72b6f6596dd2
+		summarizeBy: none
+		sourceColumn: CompletedDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Tasks = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("\\Mac\Home\Downloads\MicrosoftPlanner_ReportDataset.xlsx"), null, true),
+				    Tasks_Sheet = Source{[Item="Tasks",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Tasks_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"TaskID", type text}, {"PlanID", type text}, {"BucketID", type text}, {"AssignedTo", type text}, {"Title", type text}, {"Status", type text}, {"Label", type text}, {"StartDate", Int64.Type}, {"DueDate", Int64.Type}, {"CompletedDate", Int64.Type}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"DueDate", type date}, {"StartDate", type date}, {"CompletedDate", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

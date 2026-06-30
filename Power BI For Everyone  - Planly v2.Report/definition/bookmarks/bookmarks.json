@@ -1,0 +1,13 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmarksMetadata/1.0.0/schema.json",
+  "items": [
+    {
+      "name": "d37ca683399ba0a4c17a",
+      "displayName": "line chart bar chart",
+      "children": [
+        "dc2c300a5de128d520ce",
+        "6730bf40ad9303a69bb2"
+      ]
+    }
+  ]
+}

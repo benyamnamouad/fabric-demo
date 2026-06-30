@@ -1,0 +1,79 @@
+table Plans
+	lineageTag: f7b6caf6-c200-4c26-b74c-62582c47dc79
+
+	measure 'Tasks in Plan' = ```
+			
+			    CALCULATE ( [Total Tasks] )
+			```
+		formatString: 0
+		lineageTag: 04f7594f-8641-4f7a-9889-3820b01be999
+
+	measure 'Completed in Plan' = ```
+			
+			    CALCULATE ( [Completed Tasks] )
+			```
+		formatString: 0
+		lineageTag: 805185e7-fd77-4db9-b69d-34cddcb981ae
+
+	column PlanID
+		dataType: string
+		lineageTag: 9276153c-635b-4145-b894-e1faf4cca1ca
+		summarizeBy: none
+		sourceColumn: PlanID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlanName
+		dataType: string
+		lineageTag: bee49278-30bf-4c4e-b5b5-d271735860c0
+		summarizeBy: none
+		sourceColumn: PlanName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Owner
+		dataType: string
+		lineageTag: c5886825-ea1b-4365-bbe5-b419e9bbda8a
+		summarizeBy: none
+		sourceColumn: Owner
+
+		annotation SummarizationSetBy = Automatic
+
+	column StartDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 01fdd615-b002-4ef1-b9fe-965448476f73
+		summarizeBy: none
+		sourceColumn: StartDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column EndDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 99c3eba5-1bd1-4b00-96d7-967d9e170686
+		summarizeBy: none
+		sourceColumn: EndDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Plans = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("\\Mac\Home\Downloads\MicrosoftPlanner_ReportDataset.xlsx"), null, true),
+				    Plans_Sheet = Source{[Item="Plans",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Plans_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PlanID", type text}, {"PlanName", type text}, {"Owner", type text}, {"StartDate", Int64.Type}, {"EndDate", Int64.Type}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"StartDate", type date}, {"EndDate", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

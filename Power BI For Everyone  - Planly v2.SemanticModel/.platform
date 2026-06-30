@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Power BI For Everyone  - Planly v2"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2c43163e-7850-8378-4b16-3d64e22c63cb"
+  }
+}

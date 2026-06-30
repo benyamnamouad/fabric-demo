@@ -1,0 +1,52 @@
+table 'Progress Bar Demo'
+	lineageTag: b7d5a50a-e741-4022-9801-1992237750de
+
+	measure '1- % Completed' = 1-[% Completed]
+		lineageTag: 36fb90a0-e051-4d97-b184-07a3cf630d3d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '1- % Overdue' = 1-[% Overdue]
+		lineageTag: fbffa7cc-5837-4e12-a989-5ac03a139d4e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '1- % In Progress' = 1- [% In Progress]
+		lineageTag: 2265d9d7-3451-4c57-8afd-801b1f74e54b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '% Completed' = DIVIDE ( [Completed Tasks], [Total Tasks] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e4046865-6284-4c7c-821b-00025954182b
+
+	measure '% In Progress' = DIVIDE ( [In Progress Tasks], [Total Tasks] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2bae5f3b-06ee-4522-84b5-6270edafb2f0
+
+	measure '% Overdue' = DIVIDE ( [Overdue Tasks],   [Total Tasks] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: e48f257e-7ad0-4a28-8c79-0c368f139f06
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: 92c23e77-d29e-4e02-8539-56adea8c22cf
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Progress Bar Demo' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

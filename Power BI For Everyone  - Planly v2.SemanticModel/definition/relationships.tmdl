@@ -1,0 +1,36 @@
+relationship AutoDetected_87ca5ec6-f416-4947-9aa3-b5f1c9172372
+	fromColumn: Tasks.BucketID
+	toColumn: Buckets.BucketID
+
+relationship AutoDetected_9232c8b8-c702-4006-a170-aaceeb306f09
+	fromColumn: Tasks.PlanID
+	toColumn: Plans.PlanID
+
+relationship acc884d0-1768-b6a8-94ae-b3fd9e0b8161
+	fromColumn: Tasks.AssignedTo
+	toColumn: Users.UserID
+
+relationship c03c8c9c-6162-48e4-ed35-6f9b91efe8df
+	fromColumn: Tasks.DueDate
+	toColumn: Dates.Date
+
+relationship fbc0e982-1e5c-a96a-5a88-c44c586c6e9b
+	isActive: false
+	fromColumn: Tasks.StartDate
+	toColumn: Dates.Date
+
+relationship 783038f4-e5d8-10f4-441d-3a36bd5b34e4
+	isActive: false
+	fromColumn: Tasks.CompletedDate
+	toColumn: Dates.Date
+
+relationship 1d342c1c-d96d-d73c-089e-275d5f628820
+	isActive: false
+	fromColumn: Plans.EndDate
+	toColumn: Dates.Date
+
+relationship 809732f7-264a-6442-4347-930bb647ca46
+	isActive: false
+	fromColumn: Plans.StartDate
+	toColumn: Dates.Date
+

@@ -1,0 +1,139 @@
+table Dates
+	lineageTag: d0fbeb9b-b1da-42d0-a3d0-f4c48a7767cc
+	dataCategory: Time
+
+	measure 'Completed Tasks - Previous Month' = ```
+			
+			CALCULATE(
+			    [Completed Tasks],
+			    DATEADD(Dates[Date], -1, MONTH)
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 346ebc81-8ecc-445f-a5a2-68af8fd6712c
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: 8db40c2e-2042-4440-89ab-b9de7ab2cc4f
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 1511790c-349a-4182-8cac-f1b466aaa7cd
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: int64
+		formatString: 0
+		lineageTag: 6914f5d9-1aee-4aa9-8805-1ca4c404b458
+		summarizeBy: sum
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthName
+		dataType: string
+		lineageTag: d0fda49d-4231-43af-bd8f-e2c042d94133
+		summarizeBy: none
+		sourceColumn: MonthName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day
+		dataType: int64
+		formatString: 0
+		lineageTag: 46db4519-d229-4147-b3e5-193abc7ef91e
+		summarizeBy: sum
+		sourceColumn: Day
+
+		annotation SummarizationSetBy = Automatic
+
+	column Weekday
+		dataType: string
+		lineageTag: 52f4e91c-6752-40b3-9b86-f614daed1a1b
+		summarizeBy: none
+		sourceColumn: Weekday
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: int64
+		formatString: 0
+		lineageTag: fed86664-bb45-4f6b-b8c1-c6c07eda0c29
+		summarizeBy: sum
+		sourceColumn: Quarter
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Weekday Short'
+		dataType: string
+		lineageTag: 46304744-24f8-459e-99e0-94098db9fd6d
+		summarizeBy: none
+		sourceColumn: Weekday Short
+		sortByColumn: DayNumber
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthShort
+		dataType: string
+		lineageTag: 6fdf4463-d5a9-4906-847c-91d33c2cac42
+		summarizeBy: none
+		sourceColumn: MonthShort
+		sortByColumn: Month
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column DayNumber = ```
+			
+			SWITCH(
+			    TRUE(),
+			    Dates[Weekday] = "Monday", 1,
+			  Dates[Weekday] = "Tuesday", 2,
+			   Dates[Weekday] = "Wednesday", 3,
+			   Dates[Weekday] = "Thursday", 4,
+			    Dates[Weekday] = "Friday", 5,
+			    Dates[Weekday] = "Saturday", 6,
+			    Dates[Weekday] = "Sunday", 7
+			)
+			
+			```
+		formatString: 0
+		lineageTag: aa154c40-fe2b-49c6-b094-2c87b8dd6790
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dates = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("\\Mac\Home\Downloads\MicrosoftPlanner_ReportDataset.xlsx"), null, true),
+				    Dates_Sheet = Source{[Item="Dates",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Dates_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Date", Int64.Type}, {"Year", Int64.Type}, {"Month", Int64.Type}, {"MonthName", type text}, {"Day", Int64.Type}, {"Weekday", type text}, {"Quarter", Int64.Type}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Changed Type",{{"Date", type date}}),
+				    #"Added Custom" = Table.AddColumn(#"Changed Type1", "Weekday Short", each Text.Start([Weekday], 3)),
+				    #"Added Custom1" = Table.AddColumn(#"Added Custom", "MonthShort", each Text.Start([MonthName], 3))
+				in
+				    #"Added Custom1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
